@@ -1,8 +1,15 @@
 import random
 
 def gerarHistorico():
-    with open("dados.txt", "w", encoding="utf-8") as arquivo:
+    with open("historico.txt", "w", encoding="utf-8") as arquivo:
         for i in range(2000000):
+                dado = gerarDado()
+                arquivo.write(f"{dado}\n")
+                print(dado)
+
+def gerarConsulta():
+    with open("consulta.txt", "w", encoding="utf-8") as arquivo:
+        for i in range(500000):
                 dado = gerarDado()
                 arquivo.write(f"{dado}\n")
                 print(dado)
@@ -14,5 +21,13 @@ def gerarDado():
         dado = dado+str(random.choice(possiveis))
     return dado
 
+def gerarDadosVerificacao(quantidade):
+    listaDados = []
+    for i in range(quantidade):
+        dado = gerarDado()
+        listaDados.append(dado)
+    return listaDados
+
 if __name__ == "__main__":
-    gerarHistorico()
+#    gerarHistorico()
+    gerarConsulta()
