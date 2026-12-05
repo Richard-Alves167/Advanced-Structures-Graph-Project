@@ -1,19 +1,22 @@
 import random
 
-def gerarConexões(municipios, qtdConexoes):
-    conexões = []
-    for i in range(qtdConexoes):
-        municipio1 = random.choice(municipios)
-        municipio2 = random.choice(municipios)
-        conexões.append((municipio1, municipio2, random.randint(1, 20)))
-    return conexões
+def gerarArestasAleatorias(self, qtdArestas, custoMin=1, custoMax=20, desconectada=False):
+    qtdMunicipios = len(self.vertices)
+    if desconectada:
+        qtdMunicipios -= 1 
+    for municipio in range(2, qtdMunicipios + 1):
+        self.adicionarAresta(municipio, random.randint(1, municipio - 1), random.randint(custoMin, custoMax))
 
-def gerarRelatorio():
-    with open("historico.txt", "w", encoding="utf-8") as arquivo:
-        for i in range(2000000):
-                dado = gerarDado()
-                arquivo.write(f"{dado}\n")
-                print(dado)
+    while len(self.arestas) < qtdArestas:
+        origem = random.randint(1, qtdMunicipios)
+        destino = random.randint(1, qtdMunicipios)
+        self.adicionarAresta(origem, destino, random.randint(custoMin, custoMax))
+
+def salvarArquivo(self, caminho):
+    with open(caminho, "w", encoding="utf-8") as arquivo:
+        arquivo.write(f"{len(self.vertices)} {len(self.arestas)}\n")
+        for origem, destino, custo in self.arestas:
+            arquivo.write(f"{origem} {destino} {custo}\n")
 
 def gerarMunicipiosConexoes():
     qtdMunicipios = int(input("Digite a quantidade de municípios: "))
