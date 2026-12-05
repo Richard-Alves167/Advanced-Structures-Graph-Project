@@ -5,8 +5,7 @@ def gerarConexões(municipios, qtdConexoes):
     for i in range(qtdConexoes):
         municipio1 = random.choice(municipios)
         municipio2 = random.choice(municipios)
-        if municipio1 != municipio2 and (municipio1, municipio2) not in conexões and (municipio2, municipio1) not in conexões:
-            conexões.append((municipio1, municipio2, random.randint(1, 20)))
+        conexões.append((municipio1, municipio2, random.randint(1, 20)))
     return conexões
 
 
@@ -32,16 +31,25 @@ def gerarMapa():
         print(f"{conexao[0]} <-> {conexao[1]} | custo: {conexao[2]}")
     return municipios, conexões
 
-def verificarAlgoritmoKruskal(conexões):
+def mostrarEcolha(conexao, municipiosRestantes):
+    print(f'''
+    Conexão: {conexao[0]} - {conexao[1]}
+    Custo: {conexao[2]}
+    Grupos independentes restantes: {municipiosRestantes}
+    ''')
+
+def verificarAlgoritmoKruskal(municipios, conexões):
     conexoesOrdenadas = sorted(conexões, key=lambda x: x[2])
     conexoesEscolhidas = []
     todosConectados = False
+    qtdMunicipios = len(municipios)
     municipiosConectados = set()
     for conexao in conexoesOrdenadas:
         if conexao[0] not in municipiosConectados or conexao[1] not in municipiosConectados:
             conexoesEscolhidas.append(conexao)
             municipiosConectados.add(conexao[0])
             municipiosConectados.add(conexao[1])
+            mostrarEcolha(conexao,(qtdMunicipios - len(municipiosConectados)))
     if len(municipiosConectados) == len(set([conexao[0] for conexao in conexões] + [conexao[1] for conexao in conexões])):
         todosConectados = True
     return conexoesEscolhidas, todosConectados
@@ -51,30 +59,30 @@ def resultadoKruskal(municipios, conexões, conexõesSelecionadas, todosConectad
     totalCusto = sum(conexao[2] for conexao in conexõesSelecionadas)
     economia = totalCustoTodasConexoes - totalCusto
     print(f'''
-== CONECTA BRASIL ===
+    == CONECTA BRASIL ===
 
-Municípios analisados: {len(municipios)}
-Conexões disponíveis: {len(conexões)}
+    Municípios analisados: {len(municipios)}
+    Conexões disponíveis: {len(conexões)}
 
-Conexões selecionadas:
+    Conexões selecionadas:
 
-''')
+    ''')
     for conexao in conexõesSelecionadas:
         print(f"{conexao[0]} - {conexao[1]} | Custo: {conexao[2]}")
     print(f'''
-----------------------------
+    ----------------------------
 
-Total de conexões: {len(conexõesSelecionadas)}
-Custo total: {totalCusto}
+    Total de conexões: {len(conexõesSelecionadas)}
+    Custo total: {totalCusto}
 
-Custo de todas as conexões: {totalCustoTodasConexoes}
-Economia obtida: {economia}
-Economia percentual: {((economia)/totalCustoTodasConexoes*100):.2f}%
+    Custo de todas as conexões: {totalCustoTodasConexoes}
+    Economia obtida: {economia}
+    Economia percentual: {((economia)/totalCustoTodasConexoes*100):.2f}%
 
-Situação: { "REDE COMPLETAMENTE CONECTADA" if todosConectados else "REDE NÃO CONECTADA" }
-''')
+    Situação: { "REDE COMPLETAMENTE CONECTADA" if todosConectados else "REDE NÃO CONECTADA" }
+    ''')
     
 if __name__ == "__main__":
     municipios, conexões = gerarMapa()
-    conexõesSelecionadas, todosConectados = verificarAlgoritmoKruskal(conexões)
+    conexõesSelecionadas, todosConectados = verificarAlgoritmoKruskal(municipios, conexões)
     resultadoKruskal(municipios, conexões, conexõesSelecionadas, todosConectados)
