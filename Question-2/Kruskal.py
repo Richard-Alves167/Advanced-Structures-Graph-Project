@@ -35,3 +35,11 @@ class UnionFind:
                 grupos[raiz] = []
             grupos[raiz].append(municipio)
         return list(grupos.values())
+
+if __name__ == "__main__":
+    qtdMunicipios = int(input("Digite a quantidade de municípios: "))
+    grupos = UnionFind(qtdMunicipios)
+    grupos.unir(1, 2)
+    grupos.unir(3, 4)
+    for i, grupo in enumerate(grupos.listarGrupos(), start=1):
+        print(f"Grupo {i}: {grupo}")

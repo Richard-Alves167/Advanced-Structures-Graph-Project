@@ -1,8 +1,9 @@
 import random
+from Kruskal import UnionFind 
 
 class Grafo:
     def __init__(self, qtdVertices):
-        self.vertices = list(range(qtdVertices))
+        self.vertices = list(range(1, qtdVertices + 1))
         self.arestas = [] 
 
     def adicionarAresta(self, origem, destino, custo):
@@ -19,6 +20,20 @@ class Grafo:
     def custoTotal(self):
         return sum(aresta[2] for aresta in self.arestas)
 
+    def kruskal(self):
+        conexoesOrdenadas = sorted(self.arestas, key=lambda x: x[2])
+        unionFind = UnionFind(len(self.vertices))
+        conexoesEscolhidas = []
+        historico = []
+
+        for conexao in conexoesOrdenadas:
+            if unionFind.unir(conexao[0], conexao[1]):
+                conexoesEscolhidas.append(conexao)
+                historico.append((conexao, unionFind.qtdGrupos))
+                if unionFind.qtdGrupos == 1:
+                    break
+
+        return conexoesEscolhidas, historico, unionFind    
 
 if __name__ == "__main__":
     qtdVertices = int(input("Digite a quantidade de municípios: "))
