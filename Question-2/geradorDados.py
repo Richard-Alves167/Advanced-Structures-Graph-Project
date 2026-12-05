@@ -8,6 +8,12 @@ def gerarConexões(municipios, qtdConexoes):
         conexões.append((municipio1, municipio2, random.randint(1, 20)))
     return conexões
 
+def gerarRelatorio():
+    with open("historico.txt", "w", encoding="utf-8") as arquivo:
+        for i in range(2000000):
+                dado = gerarDado()
+                arquivo.write(f"{dado}\n")
+                print(dado)
 
 def gerarMunicipiosConexoes():
     qtdMunicipios = int(input("Digite a quantidade de municípios: "))
