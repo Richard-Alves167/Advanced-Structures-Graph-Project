@@ -11,11 +11,22 @@ class Grafo:
             return 
         self.arestas.append((origem, destino, custo))
 
-    def gerarArestasAleatorias(self, qtdArestas, custoMin=1, custoMax=20):
+    def gerarArestasAleatorias(self, qtdArestas, custoMin=1, custoMax=20, desconectada=False):
+        qtdMunicipios = len(self.vertices)
+        if desconectada:
+            qtdMunicipios -= 1
+        for municipio in range(2, qtdMunicipios + 1):
+            self.adicionarAresta(municipio, random.randint(1, municipio - 1), random.randint(custoMin, custoMax))
         while len(self.arestas) < qtdArestas:
-            origem = random.choice(self.vertices)
-            destino = random.choice(self.vertices)
+            origem = random.randint(1, qtdMunicipios)
+            destino = random.randint(1, qtdMunicipios)
             self.adicionarAresta(origem, destino, random.randint(custoMin, custoMax))
+
+    def salvarArquivo(self, caminho):
+        with open(caminho, "w", encoding="utf-8") as arquivo:
+            arquivo.write(f"{len(self.vertices)} {len(self.arestas)}\n")
+            for origem, destino, custo in self.arestas:
+                arquivo.write(f"{origem} {destino} {custo}\n")
 
     def custoTotal(self):
         return sum(aresta[2] for aresta in self.arestas)
