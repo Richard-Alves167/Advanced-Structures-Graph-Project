@@ -1,0 +1,56 @@
+Conexão: 5 - 1
+Custo: 2
+Grupos independentes restantes: 14
+
+Conexão: 15 - 12
+Custo: 3
+Grupos independentes restantes: 13
+
+Conexão: 12 - 11
+Custo: 5
+Grupos independentes restantes: 12
+
+Conexão: 2 - 1
+Custo: 6
+Grupos independentes restantes: 11
+
+Conexão: 10 - 4
+Custo: 6
+Grupos independentes restantes: 10
+
+Conexão: 13 - 6
+Custo: 10
+Grupos independentes restantes: 9
+
+Conexão: 11 - 3
+Custo: 11
+Grupos independentes restantes: 8
+
+Conexão: 4 - 2
+Custo: 12
+Grupos independentes restantes: 7
+
+Conexão: 6 - 1
+Custo: 12
+Grupos independentes restantes: 6
+
+Conexão: 9 - 7
+Custo: 12
+Grupos independentes restantes: 5
+
+Conexão: 8 - 7
+Custo: 14
+Grupos independentes restantes: 4
+
+Conexão: 14 - 7
+Custo: 14
+Grupos independentes restantes: 3
+
+Conexão: 3 - 2
+Custo: 19
+Grupos independentes restantes: 2
+
+Conexão: 7 - 3
+Custo: 19
+Grupos independentes restantes: 1
+
