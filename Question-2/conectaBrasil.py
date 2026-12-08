@@ -39,7 +39,9 @@ Custo total: {totalCusto}
 ''')
     if unionFind.qtdGrupos == 1:
         economia = totalCustoTodasConexoes - totalCusto
-        porcentagem = f"{economia / totalCustoTodasConexoes * 100:.2f}".replace(".", ",")
+        porcentagem = 0
+        if totalCustoTodasConexoes > 0:
+            porcentagem = f"{economia / totalCustoTodasConexoes * 100:.2f}".replace(".", ",")
         print(f'''Custo de todas as conexões: {totalCustoTodasConexoes}
 Economia obtida: {economia}
 Economia percentual: {porcentagem}%

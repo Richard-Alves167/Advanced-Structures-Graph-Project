@@ -43,7 +43,9 @@ def consultarArquivo(filtro, conexao, nomeArquivo):
 def mostrarRelatorio(filtro, taxa, tempoFiltro, tempoConsulta, qtdConsultas, qtdDispensadas, qtdEncontrados, qtdAlarmesFalsos):
     qtdDefinitivas = qtdEncontrados + qtdAlarmesFalsos
     qtdDesconhecidos = qtdDispensadas + qtdAlarmesFalsos
-    taxaObservada = qtdAlarmesFalsos / qtdDesconhecidos * 100
+    taxaObservada = 0.0
+    if qtdDesconhecidos > 0:
+        taxaObservada = qtdAlarmesFalsos / qtdDesconhecidos * 100
     print(f'''=== RELATÓRIO DA OPERAÇÃO SENTINELA ===
 
 Taxa de alarmes falsos configurada: {taxa * 100}%
